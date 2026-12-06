@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Serpent Grove 3D — Zen Orchard Snake</title>
+  <meta name="description" content="A sunlit zen-orchard snake odyssey: sculpted jade serpent, juicy orchard fruit and a glossy 3D garden, rendered in Three.js." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230c1a12'/%3E%3Cpath d='M8 20c4-6 12-6 16 0' stroke='%23f4d486' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='12' r='3' fill='%23e05548'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three.module.js",
+        "three/addons/": "./js/vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game" aria-label="Serpent Grove 3D game canvas"></canvas>
+
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-chip">
+        <svg class="chip-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#e05548"/><path d="M12 8c0-3 2-5 5-5 0 3-2 5-5 5z" fill="#7fb069"/></svg>
+        <span>SCORE</span><b id="hud-score">0</b>
+      </div>
+      <div class="hud-chip">
+        <svg class="chip-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="#f4d486"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4" stroke="#f4d486" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span>BEST</span><b id="hud-best">0</b>
+      </div>
+      <div class="hud-chip" id="hud-len-chip">
+        <svg class="chip-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-4 5-4 7 0s5 4 7 0" stroke="#7fd8a8" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="19.4" cy="14" r="1.7" fill="#7fd8a8"/></svg>
+        <span>LENGTH</span><b id="hud-len">4</b>
+      </div>
+      <div class="hud-chip hidden" id="hud-combo-chip">
+        <svg class="chip-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s5 4.5 5 9.5A5 5 0 0 1 7 12.5C7 9 9 7 10 5c.8 1.6 2 2.4 2 4 0-2 0-4 0-6z" fill="#ff9d5c"/></svg>
+        <span>COMBO</span><b id="hud-combo">×2</b>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button id="btn-pause" class="icon-btn" aria-label="Pause game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.6" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.6" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-cam" class="icon-btn" aria-label="Toggle camera">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5" fill="currentColor"/><path d="M15 11l6-3.5v9L15 13z" fill="currentColor"/></svg>
+        <span id="cam-tag" class="btn-tag hidden">F</span>
+      </button>
+      <button id="btn-mute" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+        <svg id="ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 7a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+        <svg id="ico-sound-off" class="hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="overlay-title" class="overlay">
+    <div class="panel">
+      <svg class="ornament orn-tl" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C28 78 58 44 112 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 96c10-2 18-8 22-16M32 80c10-1 18-7 22-15M46 64c10-1 18-7 22-15M62 48c10-1 18-7 22-15M80 32c9-1 16-6 20-13" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="ornament orn-br" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C28 78 58 44 112 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 96c10-2 18-8 22-16M32 80c10-1 18-7 22-15M46 64c10-1 18-7 22-15M62 48c10-1 18-7 22-15M80 32c9-1 16-6 20-13" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <h1>Serpent Grove 3D</h1>
+      <svg class="leaf-divider" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8h38M78 8h38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M60 1c4 3 6 5 6 7s-2 4-6 7c-4-3-6-5-6-7s2-4 6-7z" fill="currentColor"/><path d="M48 8c-4-1-6-3-6-6 3 0 6 2 7 6zM72 8c4-1 6-3 6-6-3 0-6 2-7 6z" fill="currentColor"/></svg>
+      <p class="tag">A SUNLIT ZEN-ORCHARD SNAKE ODYSSEY</p>
+      <button id="btn-cam-menu" class="ghost-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5" fill="currentColor"/><path d="M15 11l6-3.5v9L15 13z" fill="currentColor"/></svg>
+        <span id="cam-menu-label">Camera: Orbit</span>
+      </button>
+      <button id="btn-play" class="primary-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5c2-4.5 5-4.5 7 0s5 4.5 7 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M16.5 15.5c1.2-1.6 2.6-2.4 4.2-2.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="12.6" r="1.8" fill="currentColor"/><path d="M21.8 11.6l1.4-1M21.8 13.6l1.4 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        <span>Play</span>
+      </button>
+      <p class="hint">Arrows / WASD steer · P pause · M mute · C camera · Esc menu<br />Swipe or D-pad on touch screens</p>
+    </div>
+  </div>
+
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="panel">
+      <svg class="ornament orn-tl" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C28 78 58 44 112 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 96c10-2 18-8 22-16M32 80c10-1 18-7 22-15M46 64c10-1 18-7 22-15M62 48c10-1 18-7 22-15M80 32c9-1 16-6 20-13" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="ornament orn-br" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C28 78 58 44 112 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 96c10-2 18-8 22-16M32 80c10-1 18-7 22-15M46 64c10-1 18-7 22-15M62 48c10-1 18-7 22-15M80 32c9-1 16-6 20-13" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="leaf-divider" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8h38M78 8h38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M60 1c4 3 6 5 6 7s-2 4-6 7c-4-3-6-5-6-7s2-4 6-7z" fill="currentColor"/><path d="M48 8c-4-1-6-3-6-6 3 0 6 2 7 6zM72 8c4-1 6-3 6-6-3 0-6 2-7 6z" fill="currentColor"/></svg>
+      <h2>Paused</h2>
+      <p class="tag">THE GARDEN HOLDS ITS BREATH</p>
+      <button id="btn-resume" class="primary-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <span>Resume</span>
+      </button>
+      <button id="btn-restart-p" class="ghost-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 3v5h-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Restart</span>
+      </button>
+      <button id="btn-menu-p" class="ghost-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h12v-9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19v-5h4v5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span>Main Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="overlay-over" class="overlay hidden">
+    <div class="panel">
+      <svg class="ornament orn-tl" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C28 78 58 44 112 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 96c10-2 18-8 22-16M32 80c10-1 18-7 22-15M46 64c10-1 18-7 22-15M62 48c10-1 18-7 22-15M80 32c9-1 16-6 20-13" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="ornament orn-br" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112C28 78 58 44 112 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 96c10-2 18-8 22-16M32 80c10-1 18-7 22-15M46 64c10-1 18-7 22-15M62 48c10-1 18-7 22-15M80 32c9-1 16-6 20-13" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="leaf-divider" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8h38M78 8h38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M60 1c4 3 6 5 6 7s-2 4-6 7c-4-3-6-5-6-7s2-4 6-7z" fill="currentColor"/><path d="M48 8c-4-1-6-3-6-6 3 0 6 2 7 6zM72 8c4-1 6-3 6-6-3 0-6 2-7 6z" fill="currentColor"/></svg>
+      <h2 id="over-title">Game Over</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.2L20 11l-5.8 1.8L12 19l-2.2-6.2L4 11l5.8-1.8z" fill="currentColor"/></svg>SCORE</span>
+          <b id="over-score">0</b>
+        </div>
+        <div class="stat">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 13v4M9 20h6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>BEST</span>
+          <b><span id="over-best">0</span><i id="over-new" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.2L20 11l-5.8 1.8L12 19l-2.2-6.2L4 11l5.8-1.8z" fill="currentColor"/></svg>NEW BEST</i></b>
+        </div>
+        <div class="stat">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-4 5-4 7 0s5 4 7 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="19.4" cy="14" r="1.7" fill="currentColor"/></svg>LENGTH</span>
+          <b id="over-len">4</b>
+        </div>
+        <div class="stat">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="currentColor"/><path d="M12 8c0-3 2-5 5-5 0 3-2 5-5 5z" fill="#7fb069"/></svg>FRUITS</span>
+          <b id="over-fruits">0</b>
+        </div>
+      </div>
+      <button id="btn-again" class="primary-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5c2-4.5 5-4.5 7 0s5 4.5 7 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M16.5 15.5c1.2-1.6 2.6-2.4 4.2-2.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="12.6" r="1.8" fill="currentColor"/><path d="M21.8 11.6l1.4-1M21.8 13.6l1.4 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        <span>Play Again</span>
+      </button>
+      <button id="btn-menu-o" class="ghost-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h12v-9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19v-5h4v5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span>Main Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="dpad" class="hidden" aria-label="Touch direction pad">
+    <button id="dpad-up" aria-label="Up">▲</button>
+    <button id="dpad-left" aria-label="Left">◀</button>
+    <button id="dpad-down" aria-label="Down">▼</button>
+    <button id="dpad-right" aria-label="Right">▶</button>
+  </div>
+
+  <div id="popups"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

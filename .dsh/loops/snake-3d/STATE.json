@@ -1,0 +1,19 @@
+{
+  "slug": "snake-3d",
+  "title": "Serpent Grove 3D",
+  "model": "qwen-4-35b",
+  "currentMilestone": "M7",
+  "completed": true,
+  "milestones": {
+    "M0": { "name": "Scaffold & Vendored Three.js Setup", "status": "passed", "attempts": 1 },
+    "M1": { "name": "Pure Deterministic Snake Engine", "status": "passed", "attempts": 2 },
+    "M2": { "name": "Sunlit 3D Garden World & Procedural PBR Textures", "status": "passed", "attempts": 4 },
+    "M3": { "name": "Sculpted 3D Snake Character & Seamless Body", "status": "passed", "attempts": 6 },
+    "M4": { "name": "Sculpted 3D Fruits, Eating Loop, VFX & Audio", "status": "passed", "attempts": 3 },
+    "M5": { "name": "Botanical HUD, Overlays, Persistence & Mobile", "status": "passed", "attempts": 4 },
+    "M6": { "name": "Anti-Glitch Hardening & Visual Polish Pass", "status": "passed", "attempts": 3 },
+    "M7": { "name": "Ship Readiness, Thumbnail & Manifest Integration", "status": "passed", "attempts": 2 }
+  },
+  "openDefects": [],
+  "lastGateSummary": "Ship gate green: logic 14/14, contract --live PASSED, --mode full ALL PASS (13 checks, desktop+mobile layout audits clean, 0 GPU leak), thumb.png captured 800x500, manifest built (7 apps)."
+}
