@@ -4,6 +4,7 @@
   "description": "Flappy Bird, but you control it with your voice — scream to fly.",
   "stack": "vanilla",
   "model": "qwen-3.8",
+  "harness": "hermes",
   "tags": [
     "fun game",
     "web",

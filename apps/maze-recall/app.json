@@ -4,6 +4,7 @@
   "description": "Memorize the glowing path for 10 seconds — the maze has many routes, but only that exact one counts. One wrong step ends the run.",
   "stack": "vanilla",
   "model": "qwen-3.8",
+  "harness": "hermes",
   "tags": [
     "fun game",
     "web",
