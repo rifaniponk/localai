@@ -25,8 +25,10 @@ console.log((r.i + r.o).toLocaleString("en-US"));
 (If `node:sqlite` is unavailable, use `python3 -c` with the `sqlite3` module and the same query.)
 
 Rules:
-- Count ONLY the `localai` Hermes profile (`sessions.profile_name = 'localai'`), never the LLM server's global totals.
+- Count ONLY sessions for the `localai` workspace/profile, never the LLM server's global totals.
+- When building via DSH (`~/.dsh/sessions/--home-rifan-project-localai--/*/session.v4.jsonl.zstd`), sum uncached `inputTokens + outputTokens` from the new `localai` DSH sessions and add them to the previous `landing/index.html` total (updating both `data-value` and the formatted text).
 - No `tokens.json` file and no runtime fetch — the number is baked into the HTML at commit time.
+- Every app's `app.json` should record both `"model"` and `"harness"` (e.g. `"dsh"`, `"hermes"`, `"qwen-code"`).
 
 ## Other conventions
 

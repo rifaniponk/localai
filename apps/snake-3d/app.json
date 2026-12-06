@@ -4,6 +4,7 @@
   "description": "Steer a sculpted jade serpent through a sunlit zen orchard courtyard, devouring juicy fruit and chasing combos in lush 3D.",
   "stack": "vanilla",
   "model": "qwen-4-35b",
+  "harness": "dsh",
   "tags": ["arcade", "web", "three.js", "3d", "snake"],
   "status": "live",
   "created": "2026-12-06",

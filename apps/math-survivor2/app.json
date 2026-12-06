@@ -4,6 +4,7 @@
   "description": "Calculate. Shoot. Survive. Monsters carry math formulas — type the answer and an armored scout blasts them. Endless arcade survival, grade 1-6 curriculum.",
   "stack": "vanilla",
   "model": "deepseek v4.1 flash",
+  "harness": "qwen-code",
   "tags": [
     "edu game",
     "web",
